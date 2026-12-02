@@ -1,9 +1,12 @@
 {
-  "version": "2.3.8",
-  "size": "23.4 MB",
+  "version": "2.4.1",
+  "size": "23.6 MB",
   "changelog": [
-    "Adicionado guardado de datos para Dual SIM",
-    "Adicionado reseña",
+    "Adicionado retardo opcional de Alarma antirrobo",
+    "Adicionado biometría para desbloquear la alerta antirrobo",
+    "Adicionado descarga de apps de ETECSA y notificación de versión nueva",
+    "Mejora de puntos para reclamar",
+    "Actualizado widget resumen",
     "Errores arreglados"
   ]
 }
