@@ -1204,9 +1204,9 @@
 
 <script>
 (function(){
-  const URL='https://jbkhreemmiagdyfssfep.supabase.co/rest/v1/app_reviews_public?select=*&order=created_at.desc&apikey=sb_publishable_oATzKs8xbTBq2ESlgAQr0g_rl5XnZF9';
+  const URL='https://jbkhreemmiagdyfssfep.supabase.co/rest/v1/app_reviews_public?select=*&order=created_at.desc,id.desc&apikey=sb_publishable_oATzKs8xbTBq2ESlgAQr0g_rl5XnZF9';
   const grid=document.querySelector('[data-reviews-grid]'),sum=document.querySelector('[data-reviews-summary]'),more=document.querySelector('[data-reviews-more]');
-  const PAGE=9;let all=[],shown=0;
+  const PAGE=9,CHUNK=1000;let all=[],shown=0;
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const stars=n=>{n=Math.round(n);return '<span class="stars" aria-label="'+n+' de 5">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat(5-n)+'</span></span>';};
   const fmt=d=>new Date(d).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
@@ -1221,7 +1221,19 @@
     grid.insertAdjacentHTML('beforeend',all.slice(shown,shown+PAGE).map(card).join(''));
     shown=Math.min(shown+PAGE,all.length);more.hidden=shown>=all.length;
   }
-  fetch(URL).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+  // Supabase/PostgREST caps each response (1000 rows by default), so page through the table.
+  async function loadAll(){
+    const rows=[];
+    for(let i=0;i<100;i++){
+      const r=await fetch(URL+'&limit='+CHUNK+'&offset='+rows.length);
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const page=await r.json();
+      if(!page.length)return rows;
+      rows.push(...page);
+    }
+    return rows;
+  }
+  loadAll().then(d=>{
     all=d||[];
     if(!all.length){grid.innerHTML='<div class="reviews-state">Aún no hay reseñas. ¡Sé el primero desde la app!</div>';return;}
     const avg=all.reduce((a,r)=>a+(+r.stars||0),0)/all.length,cnt=[0,0,0,0,0];
