@@ -1,12 +1,8 @@
 {
-  "version": "2.4.2",
+  "version": "2.5.5",
   "size": "23.6 MB",
   "changelog": [
-    "Adicionado retardo opcional de Alarma antirrobo",
-    "Adicionado biometría para desbloquear la alerta antirrobo",
-    "Adicionado descarga de apps de ETECSA y notificación de versión nueva",
-    "Mejora de puntos para reclamar",
-    "Actualizado widget resumen",
+    "Adicionado asistente virtual",
     "Errores arreglados"
   ]
 }
