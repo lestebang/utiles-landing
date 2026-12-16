@@ -556,6 +556,7 @@
   .review-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-card);}
   .review-top{display:flex;align-items:center;gap:12px;}
   .review-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal-500),var(--navy-700));color:#fff;display:grid;place-items:center;font-family:var(--ff-display);font-weight:600;flex:none;}
+  .review-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;}
   .review-name{font-weight:600;color:var(--ink-900);font-size:15px;}
   .review-date{font-size:12px;color:var(--ink-500);}
   .stars{color:#F2B33D;letter-spacing:2px;}
@@ -1218,7 +1219,16 @@
 
 <script>
 (function(){
-  const URL='https://jbkhreemmiagdyfssfep.supabase.co/rest/v1/app_reviews_public?select=*&order=created_at.desc,id.desc&apikey=sb_publishable_oATzKs8xbTBq2ESlgAQr0g_rl5XnZF9';
+  const SUPA='https://jbkhreemmiagdyfssfep.supabase.co',KEY='sb_publishable_oATzKs8xbTBq2ESlgAQr0g_rl5XnZF9';
+  // select=* also returns avatar_path once app_reviews.sql adds it; without it the cards show initials.
+  const URL=SUPA+'/rest/v1/app_reviews_public?select=*&order=created_at.desc,id.desc&apikey='+KEY;
+  const AVATAR_RE=/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/i;
+  const avatar=(r,name)=>{
+    const initial=esc(name[0].toUpperCase());
+    if(!r.avatar_path||!AVATAR_RE.test(r.avatar_path))return '<div class="review-avatar">'+initial+'</div>';
+    const src=SUPA+'/storage/v1/object/public/profile-images/'+r.avatar_path;
+    return '<div class="review-avatar"><img src="'+esc(src)+'" alt="'+initial+'" loading="lazy" onerror="this.parentNode.textContent=this.alt"></div>';
+  };
   const grid=document.querySelector('[data-reviews-grid]'),sum=document.querySelector('[data-reviews-summary]'),more=document.querySelector('[data-reviews-more]');
   const PAGE=9,CHUNK=1000;let all=[],shown=0;
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1227,7 +1237,7 @@
   function card(r){
     const name=(r.display_name||'Anónimo').trim();
     const txt=(r.comment||'').trim();
-    return '<article class="review-card"><div class="review-top"><div class="review-avatar">'+esc(name[0].toUpperCase())+'</div><div><div class="review-name">'+esc(name)+'</div><div class="review-date">'+fmt(r.created_at)+'</div></div></div>'+stars(r.stars)+
+    return '<article class="review-card"><div class="review-top">'+avatar(r,name)+'<div><div class="review-name">'+esc(name)+'</div><div class="review-date">'+fmt(r.created_at)+'</div></div></div>'+stars(r.stars)+
       '<p class="review-text'+(txt?'':' empty')+'">'+(txt?esc(txt):'Sin comentario')+'</p>'+(r.app_version?'<span class="review-ver">v'+esc(String(r.app_version).replace(/-debug$/,''))+'</span>':'')+'</article>';
   }
   function render(){
