@@ -1,8 +1,8 @@
 {
-  "version": "2.5.6",
+  "version": "2.6.1",
   "size": "23.6 MB",
   "changelog": [
-    "Adicionado ampliación de imagen de las publicaciones del Foro",
-    "Adicionado anuncios y ganancias de puntos con estos"
+    "Adicionado imagen de Perfil",
+    "Adicionado gestion del Router Nauta Hogar Tplink"
   ]
 }
