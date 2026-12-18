@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación a UtilEs — Descuento en tu primera licencia</title>
+<meta name="description" content="Abre tu invitación de UtilEs: descarga la app, pulsa «Pegar código» y obtén un descuento en tu primera licencia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230B2942%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 font-family=%22monospace%22 fill=%22%234FB3A9%22 text-anchor=%22middle%22>U</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#081C2E;
+    --navy-900:#0B2942;
+    --navy-700:#123B5E;
+    --teal-600:#1F7A76;
+    --teal-500:#2C948F;
+    --teal-400:#4FB3A9;
+    --forest-600:#2F6F4F;
+    --mist-50:#F2F6F5;
+    --paper-0:#FFFFFF;
+    --ink-900:#10202B;
+    --ink-500:#52697A;
+    --line:#DDE6E4;
+    --ff-display:'Space Grotesk', system-ui, sans-serif;
+    --ff-body:'Inter', system-ui, sans-serif;
+    --ff-mono:'JetBrains Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:var(--ff-body);
+    background:var(--mist-50);
+    color:var(--ink-900);
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--teal-400);outline-offset:3px;border-radius:6px;}
+
+  .topbar{
+    background:var(--navy-900);
+    color:#fff;
+    padding:16px 0;
+  }
+  .wrap{max-width:800px;margin:0 auto;padding:0 22px;width:100%;}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--ff-display);font-weight:700;font-size:20px;
+    text-decoration:none;color:#fff;
+  }
+  .brand .dot{
+    width:11px;height:11px;border-radius:50%;background:var(--teal-400);
+  }
+  .back{
+    color:#A9C3CF;text-decoration:none;font-size:14px;font-weight:500;
+  }
+  .back:hover{color:#fff;}
+
+  main{flex:1;padding:34px 0 56px;}
+  .card{
+    background:var(--paper-0);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:clamp(24px,5vw,48px);
+    box-shadow:0 18px 40px -22px rgba(8,28,46,0.35);
+  }
+  .eyebrow{
+    font-family:var(--ff-mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--teal-600);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--ff-display);
+    font-weight:700;
+    font-size:clamp(30px,5vw,46px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin:0 0 16px;
+    color:var(--navy-950);
+  }
+  .lead{
+    font-size:17px;
+    line-height:1.65;
+    color:var(--ink-500);
+    margin:0 0 28px;
+    max-width:620px;
+  }
+
+  .code-box{
+    background:var(--mist-50);
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal-600);
+    border-radius:16px;
+    padding:18px 20px;
+    margin-bottom:24px;
+  }
+  .code-label{
+    display:block;
+    font-family:var(--ff-mono);
+    font-size:11.5px;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-500);
+    margin-bottom:8px;
+  }
+  .code-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .code{
+    font-family:var(--ff-mono);
+    font-size:clamp(28px,7vw,40px);
+    font-weight:600;
+    letter-spacing:.14em;
+    color:var(--navy-900);
+    line-height:1.1;
+    word-break:break-all;
+  }
+  .icon-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--paper-0);
+    color:var(--navy-900);
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:10px 16px;
+    font-family:var(--ff-body);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .icon-btn:hover{background:var(--mist-50);transform:translateY(-1px);}
+  .icon-btn[hidden]{display:none;}
+
+  .actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:14px 22px;
+    border-radius:100px;
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{
+    background:var(--teal-600);
+    color:#fff;
+    box-shadow:0 14px 28px -14px rgba(31,122,118,0.55);
+  }
+  .btn-primary:hover{
+    background:var(--teal-500);
+    transform:translateY(-2px);
+    box-shadow:0 18px 32px -14px rgba(31,122,118,0.6);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--navy-900);
+    border-color:var(--navy-900);
+  }
+  .btn-ghost:hover{background:var(--navy-900);color:#fff;}
+  .btn-meta{
+    font-family:var(--ff-mono);
+    font-size:11.5px;
+    color:var(--ink-500);
+    margin:0 0 24px;
+  }
+  .status{
+    min-height:20px;
+    font-size:13.5px;
+    color:var(--teal-600);
+    font-weight:500;
+    margin:0 0 18px;
+  }
+
+  .steps{
+    margin:0 0 24px;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:12px;
+    counter-reset:step;
+  }
+  .steps li{
+    position:relative;
+    padding-left:44px;
+    line-height:1.6;
+    color:var(--ink-900);
+  }
+  .steps li::before{
+    counter-increment:step;
+    content:counter(step);
+    position:absolute;
+    left:0;
+    top:0;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:var(--navy-900);
+    color:#fff;
+    font-family:var(--ff-mono);
+    font-size:12px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .note{
+    background:var(--mist-50);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 18px;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink-500);
+  }
+  .note strong{color:var(--ink-900);}
+  .missing{
+    background:#FFF6E8;
+    border:1px solid #F2D5A8;
+    border-left:4px solid #C8841A;
+    border-radius:16px;
+    padding:16px 20px;
+    color:#5A3A0C;
+    font-size:14.5px;
+    line-height:1.6;
+    margin-bottom:24px;
+  }
+  .missing[hidden]{display:none;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:26px 0;
+    text-align:center;
+    font-size:13px;
+    color:var(--ink-500);
+  }
+  footer a{color:var(--teal-600);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media (max-width:560px){
+    main{padding:22px 0 40px;}
+    .actions .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>UtilEs</a>
+    <a class="back" href="../">Conoce UtilEs</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="eyebrow">Invitación UtilEs</div>
+    <h1>Un descuento para tu primera licencia</h1>
+    <p class="lead">Alguien te invitó a UtilEs. Copia tu código, instálala y pégalo al crear tu cuenta: el descuento por referido se aplicará a tu primera licencia cuando se valide tu pago.</p>
+
+    <div class="missing" id="missing-code" hidden>
+      <strong>No encontramos un código válido en este enlace.</strong><br>
+      Abre de nuevo tu enlace de invitación o pide a quien te invitó que te lo reenvíe. También puedes <a href="../">conocer UtilEs</a>.
+    </div>
+
+    <div class="code-box" id="code-box">
+      <span class="code-label">Tu código de invitación</span>
+      <div class="code-row">
+        <span class="code" id="invite-code" aria-live="polite">--------</span>
+        <button type="button" class="icon-btn" id="copy-code" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a id="download-apk" href="../assets/UtilEs.apk" download class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Descargar UtilEs (.apk)
+      </a>
+      <a id="open-app" href="https://apputiles.com/" class="btn btn-ghost">Abrir UtilEs</a>
+    </div>
+    <p class="btn-meta">Android 7.0+ · fuera de Play Store · permite instalar apps de esta fuente</p>
+    <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+
+    <ol class="steps">
+      <li><strong>Descarga e instala UtilEs.</strong> Al pulsar la descarga copiamos tu código al portapapeles.</li>
+      <li><strong>Abre UtilEs y pulsa «Pegar código».</strong> El código se rellena automáticamente en el formulario de registro.</li>
+      <li><strong>Crea tu cuenta y activa tu licencia.</strong> El descuento por invitación se aplica a tu primera licencia.</li>
+    </ol>
+
+    <div class="note"><strong>¿Ya tienes UtilEs instalada?</strong> Pulsa «Abrir UtilEs» para enlazarla con tu código de invitación. El descuento no se aplica a licencias ya activadas ni a renovaciones.</div>
+  </article>
+</main>
+
+<footer>
+  apputiles.com · <a href="../">Inicio</a> · <a href="../licencia.html">Licencia</a> · <a href="../permisos.html">Permisos</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  var STORAGE_KEY = "utiles_invitation_code";
+
+  function normalize(value){
+    if(!value) return "";
+    var code = String(value).trim().toUpperCase();
+    if(code.length !== 8) return "";
+    for(var i = 0; i < code.length; i++){
+      if(ALPHABET.indexOf(code.charAt(i)) === -1) return "";
+    }
+    return code;
+  }
+
+  var code = "";
+  try{
+    var params = new URLSearchParams(window.location.search);
+    code = normalize(params.get("code"));
+    if(!code){
+      var match = window.location.pathname.match(/\/i\/([^\/]+)\/?$/);
+      if(match){
+        try{
+          code = normalize(decodeURIComponent(match[1]));
+        }catch(e){
+          code = "";
+        }
+      }
+    }
+    if(code){
+      try{ window.localStorage.setItem(STORAGE_KEY, code); }catch(e){}
+    }else{
+      try{ code = normalize(window.localStorage.getItem(STORAGE_KEY)); }catch(e){}
+    }
+  }catch(e){}
+
+  var codeEl = document.getElementById("invite-code");
+  var codeBox = document.getElementById("code-box");
+  var missing = document.getElementById("missing-code");
+  var copyBtn = document.getElementById("copy-code");
+  var copyStatus = document.getElementById("copy-status");
+  var downloadLink = document.getElementById("download-apk");
+  var openLink = document.getElementById("open-app");
+  var statusTimer = null;
+
+  function showStatus(message){
+    if(!copyStatus) return;
+    copyStatus.textContent = message;
+    if(statusTimer) window.clearTimeout(statusTimer);
+    statusTimer = window.setTimeout(function(){ copyStatus.textContent = ""; }, 4000);
+  }
+
+  function fallbackCopy(text){
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.top = "-9999px";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+
+  function copyCode(){
+    if(!code) return;
+    function finish(ok){
+      showStatus(ok ? "Código copiado al portapapeles" : "No se pudo copiar. Anota tu código: " + code);
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(code).then(
+        function(){ finish(true); },
+        function(){ finish(fallbackCopy(code)); }
+      );
+    }else{
+      finish(fallbackCopy(code));
+    }
+  }
+
+  if(!code){
+    if(codeBox) codeBox.hidden = true;
+    if(missing) missing.hidden = false;
+    if(openLink) openLink.setAttribute("href", "https://apputiles.com/");
+    if(downloadLink){
+      downloadLink.addEventListener("click", function(){
+        showStatus("Descarga iniciada. Abre UtilEs cuando la instales.");
+      });
+    }
+    return;
+  }
+
+  if(codeEl) codeEl.textContent = code;
+  if(openLink){
+    var appLink = "https://apputiles.com/i/" + encodeURIComponent(code);
+    // Chrome does not hand same-site navigations to App Links, so Android uses an
+    // intent:// URL targeting the app, falling back to this page when not installed.
+    if(/Android/i.test(navigator.userAgent)){
+      appLink = "intent://apputiles.com/i/" + encodeURIComponent(code) +
+        "#Intent;scheme=https;package=cu.lestebang.utiletecsa;S.browser_fallback_url=" +
+        encodeURIComponent(window.location.origin + "/i/?code=" + encodeURIComponent(code)) + ";end";
+    }
+    openLink.setAttribute("href", appLink);
+  }
+  if(copyBtn){
+    copyBtn.hidden = false;
+    copyBtn.addEventListener("click", copyCode);
+  }
+  if(downloadLink){
+    downloadLink.addEventListener("click", function(){
+      copyCode();
+    });
+  }
+})();
+</script>
+</body>
+</html>

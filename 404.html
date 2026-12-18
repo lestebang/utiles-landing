@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Página no encontrada — UtilEs</title>
+<style>
+  :root{
+    --navy-900:#0B2942;
+    --teal-600:#1F7A76;
+    --mist-50:#F2F6F5;
+    --ink-900:#10202B;
+    --ink-500:#52697A;
+    --line:#DDE6E4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:var(--mist-50);
+    color:var(--ink-900);
+    font-family:Inter,system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+  }
+  main{
+    max-width:440px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:32px 28px;
+    box-shadow:0 18px 40px -22px rgba(8,28,46,.35);
+    text-align:center;
+  }
+  h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;margin:0 0 10px;color:var(--navy-900);}
+  p{margin:0 0 22px;color:var(--ink-500);}
+  a{
+    display:inline-block;
+    background:var(--teal-600);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    padding:12px 22px;
+    border-radius:100px;
+  }
+</style>
+<script>
+(function(){
+  var match = window.location.pathname.match(/^\/i\/([^\/]+)\/?$/);
+  if(!match || !match[1]) return;
+  var code = match[1];
+  try{ code = decodeURIComponent(code); }catch(e){}
+  window.location.replace("/i/?code=" + encodeURIComponent(code) + window.location.hash);
+})();
+</script>
+</head>
+<body>
+<main>
+  <h1>Página no encontrada</h1>
+  <p>La dirección que abriste no existe o cambió de lugar.</p>
+  <a href="/">Ir a UtilEs</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cu.lestebang.utiletecsa",
+      "sha256_cert_fingerprints": [
+        "18:7C:76:3A:AD:58:63:4A:AF:6C:65:E8:04:35:25:C1:59:D6:AF:E0:61:C1:EC:3E:51:C9:62:B4:CA:65:19:B8"
+      ]
+    }
+  }
+]

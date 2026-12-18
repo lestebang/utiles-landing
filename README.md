@@ -5,9 +5,19 @@ Sitio estático de una sola página para `apputiles.com`, listo para GitHub Page
 ## Estructura
 ```
 utiles-landing/
-├── index.html          # todo el sitio (HTML + CSS + JS inline)
-├── CNAME                # apunta a apputiles.com
+├── index.html                  # todo el sitio (HTML + CSS + JS inline)
+├── licencia.html               # página de licencia
+├── permisos.html               # página de permisos
+├── 404.html                    # redirige /i/<CODE> a /i/?code=<CODE>
+├── i/
+│   └── index.html              # landing de invitación (código, copiar y abrir app)
+├── .well-known/
+│   └── assetlinks.json         # verificación de Android App Links
+├── .nojekyll                   # publica .well-known/ y archivos estáticos tal cual
+├── CNAME                       # apunta a apputiles.com
+├── version.json
 └── assets/
+    ├── UtilEs.apk
     └── utiles-screenshot.jpg
 ```
 
@@ -50,6 +60,14 @@ cp /ruta/a/tu/app-direct-release.apk utiles-landing/assets/UtilEs.apk
 ```
 
 Actualiza también la versión, el tamaño y el requisito de Android en los dos bloques `.btn-meta` de `index.html` (busca `v1.2.7 · 8.4 MB`) cada vez que subas una nueva build. Si prefieres no alojar el binario en el repo (GitHub limita archivos a 100 MB y recomienda evitar binarios grandes en Pages), sube el APK como asset de un [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github) y cambia el `href` de ambos botones a esa URL — el resto del sitio sigue igual.
+
+## Enlaces de invitación (`/i/<CODE>`)
+
+- La landing de invitación vive en `i/index.html` y se abre como `https://apputiles.com/i/?code=<CODE>`.
+- GitHub Pages no reescribe rutas, así que `404.html` redirige `/i/<CODE>` a `/i/?code=<CODE>` (la app Android también intercepta directamente `/i/<CODE>` con App Links; solo se verifica `apputiles.com`, porque `www` redirige y Android no sigue redirecciones al verificar).
+- La página valida el código de 8 caracteres, lo guarda en `localStorage` para recordarlo, lo copia al portapapeles al pulsar la descarga (`navigator.clipboard` con fallback) y ofrece «Abrir UtilEs» (en Android, un enlace `intent://` hacia la app con vuelta a la página si no está instalada).
+- `.well-known/assetlinks.json` debe mantenerse publicado en la raíz para la verificación de Android App Links. Debe incluir el `package_name` (`cu.lestebang.utiletecsa`) y la huella SHA-256 del **keystore de release** que firma el APK distribuido; si cambia la firma, actualiza también ese archivo.
+- `.nojekyll` es necesario para que GitHub Pages sirva la carpeta `.well-known/` sin procesarla con Jekyll.
 
 ## Promoción (activar / desactivar)
 
