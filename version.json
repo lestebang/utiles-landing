@@ -1,8 +1,9 @@
 {
-  "version": "2.6.1",
-  "size": "23.6 MB",
+  "version": "2.6.6",
+  "size": "23.9 MB",
   "changelog": [
-    "Adicionado imagen de Perfil",
-    "Adicionado gestion del Router Nauta Hogar Tplink"
+    "Eliminado solicitud manual de configuración de VPN",
+    "Adicionado anuncios para emprendedores",
+    "Optimizado registro con código de referido"
   ]
 }
