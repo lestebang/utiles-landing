@@ -1230,43 +1230,50 @@
     return '<div class="review-avatar"><img src="'+esc(src)+'" alt="'+initial+'" loading="lazy" onerror="this.parentNode.textContent=this.alt"></div>';
   };
   const grid=document.querySelector('[data-reviews-grid]'),sum=document.querySelector('[data-reviews-summary]'),more=document.querySelector('[data-reviews-more]');
-  const PAGE=9,CHUNK=1000;let all=[],shown=0;
+  const PAGE=50;let offset=0,loading=false;
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const stars=n=>{n=Math.round(n);return '<span class="stars" aria-label="'+n+' de 5">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat(5-n)+'</span></span>';};
   const fmt=d=>new Date(d).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
   function card(r){
-    const name=(r.display_name||'Anónimo').trim();
+    const name=(r.display_name||'Anónimo').trim()||'Anónimo';
     const txt=(r.comment||'').trim();
     return '<article class="review-card"><div class="review-top">'+avatar(r,name)+'<div><div class="review-name">'+esc(name)+'</div><div class="review-date">'+fmt(r.created_at)+'</div></div></div>'+stars(r.stars)+
       '<p class="review-text'+(txt?'':' empty')+'">'+(txt?esc(txt):'Sin comentario')+'</p>'+(r.app_version?'<span class="review-ver">v'+esc(String(r.app_version).replace(/-debug$/,''))+'</span>':'')+'</article>';
   }
-  function render(){
-    if(shown===0)grid.innerHTML='';
-    grid.insertAdjacentHTML('beforeend',all.slice(shown,shown+PAGE).map(card).join(''));
-    shown=Math.min(shown+PAGE,all.length);more.hidden=shown>=all.length;
-  }
-  // Supabase/PostgREST caps each response (1000 rows by default), so page through the table.
-  async function loadAll(){
-    const rows=[];
-    for(let i=0;i<100;i++){
-      const r=await fetch(URL+'&limit='+CHUNK+'&offset='+rows.length);
+  // Only one page of rows is ever fetched; "Ver más" asks for the next PAGE rows.
+  async function loadPage(){
+    if(loading)return;loading=true;more.disabled=true;
+    try{
+      const r=await fetch(URL+'&limit='+PAGE+'&offset='+offset);
       if(!r.ok)throw new Error('HTTP '+r.status);
-      const page=await r.json();
-      if(!page.length)return rows;
-      rows.push(...page);
-    }
-    return rows;
+      const rows=await r.json();
+      if(offset===0){
+        if(!rows.length){grid.innerHTML='<div class="reviews-state">Aún no hay reseñas. ¡Sé el primero desde la app!</div>';more.hidden=true;return;}
+        grid.innerHTML='';
+      }
+      grid.insertAdjacentHTML('beforeend',rows.map(card).join(''));
+      offset+=rows.length;more.hidden=rows.length<PAGE;
+    }catch(e){
+      if(offset===0)grid.innerHTML='<div class="reviews-state">No se pudieron cargar las reseñas.</div>';
+    }finally{loading=false;more.disabled=false;}
   }
-  loadAll().then(d=>{
-    all=d||[];
-    if(!all.length){grid.innerHTML='<div class="reviews-state">Aún no hay reseñas. ¡Sé el primero desde la app!</div>';return;}
-    const avg=all.reduce((a,r)=>a+(+r.stars||0),0)/all.length,cnt=[0,0,0,0,0];
-    all.forEach(r=>{if(r.stars>=1&&r.stars<=5)cnt[r.stars-1]++;});
-    sum.innerHTML='<div class="reviews-avg">'+avg.toFixed(1)+'</div><div class="reviews-avg-meta">'+stars(avg)+'<small>'+all.length+' reseña'+(all.length>1?'s':'')+'</small></div><div class="reviews-bars">'+
-      [5,4,3,2,1].map(n=>'<div class="rbar"><span>'+n+'★</span><div class="track"><div class="fill" style="width:'+(cnt[n-1]/all.length*100)+'%"></div></div><span>'+cnt[n-1]+'</span></div>').join('')+'</div>';
-    sum.hidden=false;render();
-  }).catch(()=>{grid.innerHTML='<div class="reviews-state">No se pudieron cargar las reseñas.</div>';});
-  more.addEventListener('click',render);
+  // Total and average without downloading rows: PostgREST returns the count in Content-Range
+  // ("*/2625"), so one empty request per star value gives the whole distribution.
+  async function countStars(n){
+    const r=await fetch(SUPA+'/rest/v1/app_reviews_public?select=stars&stars=eq.'+n+'&limit=0&apikey='+KEY,{headers:{Prefer:'count=exact'}});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return +String(r.headers.get('content-range')||'*/0').split('/')[1]||0;
+  }
+  Promise.all([1,2,3,4,5].map(countStars)).then(cnt=>{
+    const total=cnt.reduce((a,b)=>a+b,0);
+    if(!total)return;
+    const avg=cnt.reduce((a,c,i)=>a+c*(i+1),0)/total;
+    sum.innerHTML='<div class="reviews-avg">'+avg.toFixed(1)+'</div><div class="reviews-avg-meta">'+stars(avg)+'<small>'+total+' reseña'+(total>1?'s':'')+'</small></div><div class="reviews-bars">'+
+      [5,4,3,2,1].map(n=>'<div class="rbar"><span>'+n+'★</span><div class="track"><div class="fill" style="width:'+(cnt[n-1]/total*100)+'%"></div></div><span>'+cnt[n-1]+'</span></div>').join('')+'</div>';
+    sum.hidden=false;
+  }).catch(()=>{});
+  loadPage();
+  more.addEventListener('click',loadPage);
 })();
 </script>
 </body>
